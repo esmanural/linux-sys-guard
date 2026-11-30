@@ -1,5 +1,8 @@
 FROM ubuntu:24.04
 
+ENV PYTHONUNBUFFERED=1
+
+# Install C compiler, Make, and Python dependencies
 RUN apt-get update && apt-get install -y \
     gcc \
     make \
@@ -11,6 +14,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 COPY . /app
 
+# Compile the C collector binary
 RUN make -C collector
 
 CMD ["python3", "engine/analyzer.py"]

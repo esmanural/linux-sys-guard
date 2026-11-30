@@ -1,0 +1,11 @@
+services:
+  services:
+    sys-guard:
+      build:
+        context: ..
+        dockerfile: Dockerfile
+      container_name: linux-sys-guard
+      init: true
+      restart: unless-stopped
+      volumes:
+        - ../engine/config.yaml:/app/engine/config.yaml:ro
