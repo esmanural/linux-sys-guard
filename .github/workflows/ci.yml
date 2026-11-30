@@ -12,18 +12,20 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc make python3 python3-yaml python3-requests
 
-      - name: Compile C collector binary
-        run: make -C collector
+      - name: Clean and compile C collector binary
+        run: |
+          make -C collector clean
+          make -C collector
 
       - name: Verify C collector JSON output
         run: |
           OUTPUT=$(./collector/sys_collector)
           echo "Collector Output: $OUTPUT"
-          echo "$OUTPUT" | python3 -c "import sys, json; data = json.load(sys.stdin); assert 'cpu_used_percent' in data and 'mem_used_percent' in data and 'top_processes' in data"şua
+          echo "$OUTPUT" | python3 -c "import sys, json; data = json.load(sys.stdin); assert 'cpu_used_percent' in data and 'mem_used_percent' in data and 'top_processes' in data"
