@@ -1,0 +1,7 @@
+thresholds:
+  mem_used_percent: 80.0
+
+check_interval_seconds: 5
+
+# Discord or Telegram webhook URL for real-time alerts
+webhook_url: ""
